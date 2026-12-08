@@ -1,6 +1,6 @@
 {
   "name": "magnesium",
-  "version": "1.0.11",
+  "version": "2.0.0",
   "description": "A cross-platform terminal emulator based on Electron.",
   "main": "lib/index.js",
   "bin": {
