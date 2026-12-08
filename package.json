@@ -1,15 +1,17 @@
 {
   "name": "magnesium",
   "version": "1.0.11",
-  "description": "A terminal emulator based on Electron.",
+  "description": "A cross-platform terminal emulator based on Electron.",
   "main": "lib/index.js",
   "bin": {
     "magnesium": "./bin/magnesium"
   },
   "scripts": {
     "start": "electron .",
-    "postinstall": "electron-rebuild",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "postinstall": "node scripts/postinstall.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -21,7 +23,9 @@
     "emulator",
     "pty",
     "term",
-    "electron"
+    "electron",
+    "xterm",
+    "cross-platform"
   ],
   "author": "Ionică Bizău <bizauionica@gmail.com> (https://ionicabizau.net)",
   "license": "MIT",
@@ -30,16 +34,17 @@
   },
   "homepage": "https://github.com/IonicaBizau/magnesium#readme",
   "dependencies": {
-    "electronify": "^1.3.0",
-    "photon": "github:connors/photon",
-    "web-term": "^4.7.0",
-    "electron-prebuilt": "^0.36.3",
-    "electron-rebuild": "^1.0.2"
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "node-pty": "^1.1.0"
+  },
+  "optionalDependencies": {
+    "electron": "^45.6.1"
   },
   "blah": {
     "h_img": "http://i.imgur.com/E2pcEiM.png",
     "ex_img": "http://i.imgur.com/eaglZ2i.png",
-    "description": "*Magnesium Terminal* is heavily under development. Check out the [issues](https://github.com/IonicaBizau/magnesium/issues) and see how you can contribute!",
+    "description": "*Magnesium Terminal* is a cross-platform (macOS, Linux and Windows) terminal emulator built with [Electron](https://www.electronjs.org), [xterm.js](https://xtermjs.org) and [node-pty](https://github.com/microsoft/node-pty). Check out the [issues](https://github.com/IonicaBizau/magnesium/issues) and see how you can contribute!",
     "installation": [
       {
         "h2": "Installation"
@@ -50,17 +55,46 @@
         }
       },
       {
-        "p": "Then start it running `magnesium` (this will change when we have everything packed up)."
+        "p": "Then start it by running `magnesium` in any directory: the shell opens there."
       },
       {
-        "p": "You can edit the preferences in *Magnesium > Preferences*"
+        "p": "On Linux, `node-pty` may need the build tools (`make`, a C++ compiler and Python) when no prebuilt binary is available for your system. On Windows, prebuilt binaries are used; otherwise install the [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)."
       },
       {
-        "p": "![](http://i.imgur.com/MY1TzfR.png)"
+        "h3": "Building the app"
+      },
+      {
+        "p": "To pack Magnesium as a standalone app (`.dmg` on macOS, installer and portable `.exe` on Windows, AppImage and `.deb` on Linux), clone the repository and run:"
+      },
+      {
+        "code": {
+          "language": "sh",
+          "content": "npm install\nnpm run dist"
+        }
+      },
+      {
+        "p": "The packages are written in the `dist` directory. Use `npm run pack` to get an unpacked app, for testing."
+      },
+      {
+        "h3": "Usage"
+      },
+      {
+        "p": "You can edit the preferences in *Magnesium > Preferences* (*Settings…* on macOS). The colors and fonts are applied to the open windows as soon as you save them."
+      },
+      {
+        "ul": [
+          "Select text with the mouse. When the running program captures the mouse, hold <kbd>Shift</kbd> (<kbd>Option</kbd> on macOS) while dragging.",
+          "Copy: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> (<kbd>Cmd</kbd> + <kbd>C</kbd> on macOS)",
+          "Paste: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> (<kbd>Cmd</kbd> + <kbd>V</kbd> on macOS)",
+          "Full screen: *View > Toggle Full Screen* (<kbd>F11</kbd>, or <kbd>Ctrl</kbd> + <kbd>Cmd</kbd> + <kbd>F</kbd> on macOS)",
+          "New window: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> (<kbd>Cmd</kbd> + <kbd>N</kbd> on macOS)"
+        ]
       }
     ]
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "electron-builder": "^26.18.0"
+  },
   "files": [
     "bin/",
     "app/",
@@ -77,5 +111,47 @@
     "bloggify.js",
     "bloggify.json",
     "bloggify/"
-  ]
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "build": {
+    "appId": "com.ionicabizau.magnesium",
+    "productName": "Magnesium",
+    "files": [
+      "lib/**/*",
+      "app/**/*",
+      "package.json",
+      "!node_modules/**/*",
+      "node_modules/@xterm/**/*",
+      "node_modules/node-pty/**/*"
+    ],
+    "npmRebuild": false,
+    "asarUnpack": [
+      "node_modules/node-pty/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "app/img/logo.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "icon": "app/img/logo.png",
+      "category": "System;TerminalEmulator",
+      "target": [
+        "AppImage",
+        "deb",
+        "tar.gz"
+      ]
+    }
+  }
 }

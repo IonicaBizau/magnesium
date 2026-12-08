@@ -31,14 +31,14 @@
 
 
 
-> A terminal emulator based on Electron.
+> A cross-platform terminal emulator based on Electron.
 
 
 
 
 
 
-*Magnesium Terminal* is heavily under development. Check out the [issues](https://github.com/IonicaBizau/magnesium/issues) and see how you can contribute!
+*Magnesium Terminal* is a cross-platform (macOS, Linux and Windows) terminal emulator built with [Electron](https://www.electronjs.org), [xterm.js](https://xtermjs.org) and [node-pty](https://github.com/microsoft/node-pty). Check out the [issues](https://github.com/IonicaBizau/magnesium/issues) and see how you can contribute!
 
 
 
@@ -59,25 +59,44 @@
 
 ## Installation
 
+
 ```
 npm i -g magnesium
 ```
 
 
-Then start it running `magnesium` (this will change when we have everything packed up).
+Then start it by running `magnesium` in any directory: the shell opens there.
 
 
-You can edit the preferences in *Magnesium > Preferences*
+On Linux, `node-pty` may need the build tools (`make`, a C++ compiler and Python) when no prebuilt binary is available for your system. On Windows, prebuilt binaries are used; otherwise install the [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
 
 
-![](http://i.imgur.com/MY1TzfR.png)
+### Building the app
 
 
+To pack Magnesium as a standalone app (`.dmg` on macOS, installer and portable `.exe` on Windows, AppImage and `.deb` on Linux), clone the repository and run:
 
 
+```sh
+npm install
+npm run dist
+```
 
 
+The packages are written in the `dist` directory. Use `npm run pack` to get an unpacked app, for testing.
 
+
+### Usage
+
+
+You can edit the preferences in *Magnesium > Preferences* (*Settings…* on macOS). The colors and fonts are applied to the open windows as soon as you save them.
+
+
+ - Select text with the mouse. When the running program captures the mouse, hold <kbd>Shift</kbd> (<kbd>Option</kbd> on macOS) while dragging.
+ - Copy: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> (<kbd>Cmd</kbd> + <kbd>C</kbd> on macOS)
+ - Paste: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> (<kbd>Cmd</kbd> + <kbd>V</kbd> on macOS)
+ - Full screen: *View > Toggle Full Screen* (<kbd>F11</kbd>, or <kbd>Ctrl</kbd> + <kbd>Cmd</kbd> + <kbd>F</kbd> on macOS)
+ - New window: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> (<kbd>Cmd</kbd> + <kbd>N</kbd> on macOS)
 
 
 

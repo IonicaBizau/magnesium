@@ -1,2 +1,14 @@
-@import url(fonts/fonts.css);
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #1e1e1e;
+}
 
+#terminal {
+    position: absolute;
+    top: 6px;
+    right: 0;
+    bottom: 0;
+    left: 6px;
+}

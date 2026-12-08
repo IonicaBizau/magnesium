@@ -1,7 +1,42 @@
-if [ "$1" = "--help" ]
-then
-    echo 'Just run `magnesium` for now. In the future you will install it as app.'
-    exit 0;
-fi
+#!/usr/bin/env node
+"use strict";
 
-npm start
+const path = require("path")
+    , spawn = require("child_process").spawn
+    ;
+
+const arg = process.argv[2];
+
+if (arg === "--help" || arg === "-h") {
+    console.log("Usage: magnesium\n\nOpens a Magnesium terminal window in the current directory.");
+    process.exit(0);
+}
+
+if (arg === "--version" || arg === "-v") {
+    console.log(require("../package.json").version);
+    process.exit(0);
+}
+
+// The `electron` package exports the path to the Electron binary
+const electron = require("electron");
+
+// Run the app from its own directory (not the current one), but keep the
+// current directory, so the shell starts there
+const env = Object.assign({}, process.env);
+delete env.ELECTRON_RUN_AS_NODE;
+
+const child = spawn(electron, [path.join(__dirname, "..")], {
+    cwd: process.cwd()
+  , env: env
+  , stdio: "inherit"
+  , windowsHide: false
+});
+
+child.on("error", err => {
+    console.error("Cannot start Magnesium: " + err.message);
+    process.exit(1);
+});
+
+child.on("close", (code, signal) => {
+    process.exit(code === null ? 1 : code);
+});
